@@ -63,12 +63,18 @@ CAN0/2/3/5 require board-level routing and compatible external transceivers.
 
 ## Build and operation
 
+Open this project's `.mtpj` in CS+ with CC-RH and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 CS+ CC/CC-RH plus Windows PowerShell;no Python firmware runtime.
 From this project directory:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 After Prepare,CS+ Rebuild invokes the same pre/post guards.
 Program `DefaultBuild/Sample_Project_RH850_S1_CAN_FD_Transfer.mot` using a
@@ -179,3 +185,10 @@ Format examples and the mode table are described in the
 - Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.
 - Sending `z` or `Z` requests a normal MCU reset from the foreground loop.
 - App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.
+
+## Role and startup flow
+
+- Role: Transfer.
+- [RH850 / CAN FD Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can-fd).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

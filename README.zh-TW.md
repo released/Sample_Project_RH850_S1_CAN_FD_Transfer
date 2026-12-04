@@ -49,11 +49,17 @@
 
 ## 建置與操作
 
+以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 使用 CS+ CC／CC-RH 建置，既有 hooks 使用 Windows PowerShell，不需要 Python 韌體 runtime。工程目錄也提供下列選用入口：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
+
+</details>
 
 1. Prepare 後，CS+ Rebuild 執行相同 pre／post guards。
 2. 以燒錄器安裝 `DefaultBuild/Sample_Project_RH850_S1_CAN_FD_Transfer.mot`。此 standalone 映像從零開始。
@@ -149,3 +155,10 @@ Format 範例與 mode table 見 [RH850 Log 指南](https://released.github.io/sl
 - 診斷 UART0 使用 115200、8-N-1。Terminal TX 接 Device UART0 RX，兩端共地。
 - 傳送 `z` 或 `Z`，由前景迴圈要求一般 MCU reset。
 - App 重啟沿用既有 Boot／App 驗證流程。Tool Enter Boot 仍為獨立的更新模式操作。
+
+## 角色與啟動流程
+
+- 角色：Transfer。
+- [RH850／CAN FD Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can-fd)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
