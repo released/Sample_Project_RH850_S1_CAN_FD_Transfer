@@ -1,5 +1,7 @@
 # RH850 CAN FD Custom Transfer
 
+[繁體中文](README.zh-TW.md) | [English](README.md)
+
 Non-destructive R7F701684 test,500K nominal/2M data/BRS.
 Each enabled bus has independent protocol state,statistics and duplicate cache.
 The CAN IRQ adapter and build tools are contained in this project.
@@ -65,7 +67,7 @@ CS+ CC/CC-RH plus Windows PowerShell;no Python firmware runtime.
 From this project directory:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .uild.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 After Prepare,CS+ Rebuild invokes the same pre/post guards.
@@ -79,15 +81,11 @@ Target → Transfer Test. No update BIN is needed.
 The local `hal/can/device_can.c` owns the IRQ queue adapter.
 The independent full512-entry table is generated under `generated_projection`.
 
-The paired Boot supplies `hal/can`,whose service/driver match standalone
-MultiCHv4. EVM684/16MHz/CAN1+CAN4,exact protocol filters and FD+BRS checks remain
-owned by this project family. Complete frames are read from IRQ-produced RAM
-queues;the foreground sends replies and consumes matching TX completion events.
-Queue admission is not TX success. Timeout requests one abort;an unconfirmed
-result latches that bus's fault,without automatic restart or replay.
-Explicit channel stop/recover and tag cancellation are C APIs,not extra Tool
-commands. Settle the transaction/save diagnostics first. They do not change
-other buses or the protocol's per-port state. Error flags remain retained.
+- This project contains its own `hal/can`, whose service/driver match standalone MultiCHv4. This project family retains EVM 684/16 MHz/CAN1+CAN4, exact protocol filters and FD+BRS checks.
+- Complete frames are read from IRQ-produced RAM queues. Foreground sends replies and consumes matching TX completion events. Queue admission is not TX success.
+- Timeout requests one abort. An unconfirmed result latches that bus's fault without automatic restart or replay.
+- Explicit channel stop/recover and tag cancellation are C APIs, not extra Tool commands. Settle the transaction and save diagnostics first.
+- Other buses and protocol per-port state remain independent. Error flags are retained.
 
 ## Hardware requirements and guides
 
@@ -134,11 +132,9 @@ Only the sources registered in this project's CS+ configuration are linked.
 Generated main/vector implementations must not become a second active entry.
 Retain the `custom_func.c` callbacks and the selected startup adapter after code generation.
 
-Boot and App each carry a local contract. Keep their MCU, Flash layout, image format,
-IRQ ABI, handoff and communication settings compatible when installing a pair.
-App releases are edited in `app_image_config.h` and `app_irq_handlers.h` in the App project.
-Rebuild the selected App to regenerate its metadata, vector table, update BIN and timing BINs.
-The App build does not read or rewrite a Boot checkout.
+- Boot and App each carry local contracts. Keep MCU, Flash layout, image format, IRQ ABI, handoff and communication settings compatible when installing a pair.
+- Edit App releases in `app_image_config.h` and `app_irq_handlers.h` in the App project. Rebuild the selected App to regenerate metadata, vectors, update BIN and timing BINs.
+- An App-only build does not require Boot sources and does not rewrite Boot. Optional combined-image packaging may read validated Boot artifacts when available.
 
 ## Diagnostic text output
 
