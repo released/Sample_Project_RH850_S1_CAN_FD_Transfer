@@ -51,15 +51,7 @@
 
 以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
 使用 CS+ CC／CC-RH 建置，既有 hooks 使用 Windows PowerShell，不需要 Python 韌體 runtime。工程目錄也提供下列選用入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-</details>
 
 1. Prepare 後，CS+ Rebuild 執行相同 pre／post guards。
 2. 以燒錄器安裝 `DefaultBuild/Sample_Project_RH850_S1_CAN_FD_Transfer.mot`。此 standalone 映像從零開始。
@@ -94,11 +86,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
